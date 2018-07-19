@@ -13,9 +13,9 @@ This wiki will provide project users with an example of what could be created an
 
 This guide shows you how to:
 
-Utilize the ECS Management Monitoring API to periodically extract dashboard monitoring data and load that data to InfluxDB
-Utilize Logstash to collect ECS data access logs pushed to it by ECS and store that data in ElasticSearch indices
-Utilize Grafana to use both the InfluxDB and Elasticsearch data stores to visually display the collected data
+1. Utilize the ECS Management Monitoring API to periodically extract dashboard monitoring data and load that data to InfluxDB
+1. Utilize Logstash to collect ECS data access logs pushed to it by ECS and store that data in ElasticSearch indices
+1. Utilize Grafana to use both the InfluxDB and Elasticsearch data stores to visually display the collected data
 
 
  
