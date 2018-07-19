@@ -167,35 +167,39 @@ Note: Pay close attention to your Logstash configuration files and settings.   W
 ### Configure Logstash to Process ECS Data Access Logs
 Logstash configuration needs careful attention.  The following `logstash.conf` file was used for testing to process ECS Data Access log entries being pushed by an ECS 3.2.x system:
 
-`input {`
-`tcp {`
-`port => 5000`
-`type => syslog`
-`}`
-`udp {`
-`port => 5000`
-`type => syslog`
-`}`
-`}`
-`filter {`
-`grok {`
-`match => { "message" => ["%{TIMESTAMP_ISO8601:timestamp}%{SPACE}%{DATA:request_id}%{SPACE}%{IP:ecs_node}:%{NUMBER:destination_port}%{SPACE}%{IP:client}:%{NUMBER:source_port}%{SPACE}((?<user>[^-]{1}[^\s]*)|-)%{SPACE}%{WORD:method}%{SPACE}((?<namespace>[^-]{1}[^\s]*)|-)%{SPACE}((?<bucket>[^-]{1}[^\s]*)|-)%{SPACE}((?<key>[^-]{1}[^\s]*)|-)%{SPACE}((?<query>[^-]{1}[^\s]*)|-)%{SPACE}HTTP/%{BASE16FLOAT:http_version}%{SPACE}%{NUMBER:response_code:int}%{SPACE}%{NUMBER:duration:int}%{SPACE}(%{NUMBER:upload:int}|-)%{SPACE}(%{NUMBER:download:int}|-)%{SPACE}%{NUMBER:storage_processing:int}"]`
-`}`
-`}`
-`date {`
-`match => [ "timestamp" , "YYYY-MM-dd'T'HH:mm:ss,SSS", "ISO8601" ]`
-`}`
-`}`
-`output {`
-`elasticsearch {`
-   `hosts => ["http://172.17.0.2:9200"]`
-   `index => "ecs-access-index-%{+YYYY.MM.dd}"`
-   `user => "elastic"`
-   `password => "changeme"`
-`}`
-`# --------------------------------------------------------------`
-`# Only enable the following line for debug - Not for production`
-`# --------------------------------------------------------------`
-`#stdout {codec => rubydebug}`
-`}`
 
+input {
+tcp {
+port => 5000
+type => syslog
+}
+udp {
+port => 5000
+type => syslog
+}
+}
+filter {
+grok {
+match => { "message" => ["%{TIMESTAMP_ISO8601:timestamp}%{SPACE}%{DATA:request_id}%{SPACE}%{IP:ecs_node}:%{NUMBER:destination_port}%{SPACE}%{IP:client}:%{NUMBER:source_port}%{SPACE}((?<user>[^-]{1}[^\s]*)|-)%{SPACE}%{WORD:method}%{SPACE}((?<namespace>[^-]{1}[^\s]*)|-)%{SPACE}((?<bucket>[^-]{1}[^\s]*)|-)%{SPACE}((?<key>[^-]{1}[^\s]*)|-)%{SPACE}((?<query>[^-]{1}[^\s]*)|-)%{SPACE}HTTP/%{BASE16FLOAT:http_version}%{SPACE}%{NUMBER:response_code:int}%{SPACE}%{NUMBER:duration:int}%{SPACE}(%{NUMBER:upload:int}|-)%{SPACE}(%{NUMBER:download:int}|-)%{SPACE}%{NUMBER:storage_processing:int}"]
+}
+}
+date {
+match => [ "timestamp" , "YYYY-MM-dd'T'HH:mm:ss,SSS", "ISO8601" ]
+}
+}
+output {
+elasticsearch {
+   hosts => ["http://172.17.0.2:9200"]
+   index => "ecs-access-index-%{+YYYY.MM.dd}"
+   user => "elastic"
+   password => "changeme"
+}
+# --------------------------------------------------------------
+# Only enable the following line for debug - Not for production
+# --------------------------------------------------------------
+#stdout {codec => rubydebug}
+}
+
+
+
+This configuration will listen for log entries coming in on port 5000 for both TCP and UDP.  It will then parse them using the GROK filter which will strip out the individual field elements.  It will then add them to Elasticsearch in daily indices prefixed with "ecs-access-index-".  Note the Elasticsearch hosts is using a subnet of 172.17.0.x.  This is the docker network.  Of course, your environment may differ.
