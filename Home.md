@@ -46,4 +46,4 @@ OK, let's get up and running.   The test bed for this project was a basic CentOS
 * https://docs.docker.com/engine/installation/linux/centos/
 1. Follow the install instructions for Docker CE
 1. Optional: If you want to add your user to the docker user group so you don't have to enter sudo for every docker command you can do the following:
-sudo usermod -aG docker username
+`sudo usermod -aG docker username`
