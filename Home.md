@@ -167,9 +167,7 @@ Note: Pay close attention to your Logstash configuration files and settings.   W
 ### Configure Logstash to Process ECS Data Access Logs
 Logstash configuration needs careful attention.  The following `logstash.conf` file was used for testing to process ECS Data Access log entries being pushed by an ECS 3.2.x system:
 
-> dd
-
-input {
+> input {
 tcp {
 port => 5000
 type => syslog
