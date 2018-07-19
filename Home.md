@@ -68,6 +68,25 @@ You'll be prompted for your account id and password. Once authenticated you'll b
 ### Grafana
 `docker pull grafana/grafana`
 
-These commands will result in these 4 images being stored locally on our CentOS VM. You can use the following docker command to see the images:
+These commands will result in 4 images being stored locally on our CentOS VM. You can use the following docker command to validate the images:
 
 `docker images`
+
+## Create an Elasticsearch Container
+Now that we have our images we will create a container for our Elasticsearch image. Please see the following link for official setup instructions for running Elasticsearch as a docker container:
+
+[https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html](https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html)
+
+This will result in a running accessible container running Elasticsearch. Elasticsearch will be the repository for ECS access log data forwarded from Logstash.  Here is the command used for testing:
+
+`docker run --name=ecs-elasticsearch -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" -d docker.elastic.co/elasticsearch/elasticsearch:6.3.0`
+
+What we've done here is use the Docker run command to create a container with a name of "ecs-elasticsearch". The container will map it's internal ports of 9200 and 9300 to be accessible on the host machine at the same port locations of 9200 and 9300 respectively. This is done using the -p parameter. We are using the -d parameter to launch the container as a daemon so it runs in the background. We are also using the -e parameter to start the container in single node discovery mode for test purposes.  Finally, we are going to use our elasticsearch:6.3.0 image that we just downloaded as the basis for the container.
+
+### Validate Elasticsearch is running
+Access Elasticsearch via a browser at http://<ip>:9200
+
+default credentials: elastic/changme
+
+### Management of ElasticSearch Indexed Data
+Since Elasticsearch stores the indexed data in it's data store on the VM's local disk we need to make sure we properly groom these indices or over time the local disk will fill up and bury the VM.  There is a Python package called elasticsearch-curator that can be installed on your VM using pip.  This can be used to groom off older Elasticsearch data using a crontab job.
