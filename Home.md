@@ -47,4 +47,27 @@ OK, let's get up and running.   The test bed for this project was a basic CentOS
 1. Optional: If you want to add your user to the docker user group so you don't have to enter sudo for every docker command you can do the following:`sudo usermod -aG docker username`
 
 # Setup Your Docker Containers
-Log into your Docker account.  If you don't have one head on over to [https://hub.docker.com/](https://hub.docker.com/) and setup an account. 
+Let's get our infrastructure components setup.  Log into your Docker account.  If you don't have one head on over to [https://hub.docker.com/](https://hub.docker.com/) and setup an account. 
+
+## Grab the latest Docker Images 
+Open a terminal on your CentOS 7 VM and use the following Docker command to login to Docker with your account:
+
+`docker login`
+
+You'll be prompted for your account id and password. Once authenticated you'll be able to grab some images for our setup.
+
+### Elasticsearch
+`docker pull elasticsearch`
+
+### Logstash
+`docker pull logstash`
+
+### InfluxDB
+`docker pull influxdb`
+
+### Grafana
+`docker pull grafana/grafana`
+
+These commands will result in these 4 images being stored locally on our CentOS VM. You can use the following docker command to see the images:
+
+`docker images`
