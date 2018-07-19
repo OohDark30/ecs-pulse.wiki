@@ -35,3 +35,13 @@ OK, let's get up and running.   The test bed for this project was a basic CentOS
 1. CentOS 7 (Build 1708)
 1. We will run Elasticsearch, Logstash, InfluxDB, and Grafana as Docker containers on a single VM
 1. We will use the built in Docker bridge network for container to container networking within the VM
+
+# Install Docker on CentOS
+1. Once your CentOS 7 VM is up and running install Docker on CentOS 7 log into your VM as a user with sudo or root privileges.
+1. Make sure all existing packages are up to date using yum 
+* $ sudo yum update -y
+1. See the Official Docker site for CentOS installation here:
+* https://docs.docker.com/engine/installation/linux/centos/
+1. Follow the install instructions for Docker CE
+1. Optional: If you want to add your user to the docker user group so you don't have to enter sudo for every docker command you can do the following:
+sudo usermod -aG docker username
