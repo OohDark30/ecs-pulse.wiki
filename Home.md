@@ -28,7 +28,7 @@ This guide shows you how to:
 * InfluxDB - 1.5
 * Grafana - 5.1.4
  
-# Test Setup and Assumptions
+# Test Bed Setup and Assumptions
 OK, let's get up and running.   The test bed for this project was a basic CentOS 7 VM with the following specifications:
 
 1. 16 GB Memory, 4 Virtual CPUs, and a 100GB Disk. 
