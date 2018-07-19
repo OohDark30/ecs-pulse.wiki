@@ -17,7 +17,7 @@ This guide shows you how to:
 1. Utilize Logstash to collect ECS data access logs pushed to it by ECS and store that data in ElasticSearch indices
 1. Utilize Grafana to use both the InfluxDB and Elasticsearch data stores to visually display the collected data
 
-## Assumptions
+## Project Assumptions
 1. This wiki shows how to use Logstash, Elasticsearch, InfluxDB, and Grafana running in Docker containers on a single VM to demonstrate the usage of the tool and the data.  It is not intended in any way shape or form to represent a production environment for these tools.   
 1. This project is based on version 3.2.x of the ECS Management API documented here: 
 * http://doc.isilon.com/ECS/3.2/API/index.html
