@@ -14,16 +14,15 @@ This wiki will provide project users with an example of what could be created an
 This guide shows you how to:
 
 1. Utilize the ECS Management Monitoring API to periodically extract dashboard monitoring data and load that data to InfluxDB
-1. Utilize Grafana to use both the InfluxDB and Elasticsearch data stores to visually display the collected data
+1. Utilize Grafana to use the InfluxDB data store to visually display the collected data
 
 ## Project Assumptions
-1. This wiki shows how to use Logstash, Elasticsearch, InfluxDB, and Grafana running in Docker containers on a single VM to demonstrate the usage of the tool and the data.  It is not intended in any way shape or form to represent a production environment for these tools.   
+1. This wiki shows how to use InfluxDB and Grafana running in Docker containers on a single VM to demonstrate the usage of the tool and the data.  It is not intended in any way shape or form to represent a production environment for these tools.   
 1. This project is based on version 3.2.x of the ECS Management API documented here: 
 [http://doc.isilon.com/ECS/3.2/API/index.html](http://doc.isilon.com/ECS/3.2/API/index.html)
 1. This project uses PYTHON version 2.7.x
 1. This project has been tested with the these versions of:
-* Logstash - 6.3
-* Elasticsearch - 6.3
+
 * InfluxDB - 1.5
 * Grafana - 5.1.4
  
@@ -32,8 +31,7 @@ OK, let's get up and running.   The test bed for this project was a basic CentOS
 
 1. 16 GB Memory, 4 Virtual CPUs, and a 100GB Disk. 
 1. CentOS 7 (Build 1708)
-1. We will run Elasticsearch, Logstash, InfluxDB, and Grafana as Docker containers on a single VM
-1. We will use the built in Docker bridge network for container to container networking within the VM
+1. We will run InfluxDB and Grafana as Docker containers on a single VM
 
 **Note: **: The environment is Docker and Python so you can go with whatever platform you're comfortable.  We've tested with CentOS 7
 
@@ -55,42 +53,15 @@ Open a terminal on your CentOS 7 VM and use the following Docker command to logi
 
 You'll be prompted for your account id and password. Once authenticated you'll be able to grab some images for our setup.
 
-### Elasticsearch
-`docker pull elasticsearch`
-
-### Logstash
-`docker pull logstash`
-
 ### InfluxDB
 `docker pull influxdb`
 
 ### Grafana
 `docker pull grafana/grafana`
 
-These commands will result in 4 images being stored locally on our CentOS VM. You can use the following docker command to validate the images:
+These commands will result in 2 images being stored locally on our CentOS VM. You can use the following docker command to validate the images:
 
 `docker images`
-
-## Create an Elasticsearch Container
-Now that we have our images we will create a container for our Elasticsearch image. Please see the following link for official setup instructions for running Elasticsearch as a docker container:
-
-[https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html](https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html)
-
-This will result in a running accessible container running Elasticsearch. Elasticsearch will be the repository for ECS access log data forwarded from Logstash.  Here is the command used for testing:
-
-`docker run --name=ecs-elasticsearch -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" -d docker.elastic.co/elasticsearch/elasticsearch:6.3.0`
-
-What we've done here is use the Docker run command to create a container with a name of "ecs-elasticsearch". The container will map it's internal ports of 9200 and 9300 to be accessible on the host machine at the same port locations of 9200 and 9300 respectively. This is done using the -p parameter. We are using the -d parameter to launch the container as a daemon so it runs in the background. We are also using the -e parameter to start the container in single node discovery mode for test purposes.  Finally, we are going to use our elasticsearch:6.3.0 image that we just downloaded as the basis for the container.
-
-### Validate Elasticsearch is running
-Access Elasticsearch via a browser at: `http://<ip>:9200`
-
-default credentials: `elastic/changme`
-
-### Management of ElasticSearch Indexed Data
-Since Elasticsearch stores the indexed data in it's data store on the VM's local disk we need to make sure we properly groom these indices or over time the local disk will fill up and bury the VM.  There is a Python package called elasticsearch-curator that can be installed on your VM using pip.  This can be used to groom off older Elasticsearch data using a crontab job.  You can install elasticsearch-curator as follows:
-
-`sudo pip install elasticsearch-curator`
 
 ## Create and prepare an InfluxDB Container
 Please see the following link for official setup instructions for running Elasticsearch as a docker container:
@@ -139,31 +110,3 @@ Credentials: `admin/admin`
 
 You should see the main page for Grafana
 
-## Create a Logstash Container
-We will use Logstash as a mechanism to process ECS data access log entries forward from one or more ECS cluster(s) using SYSLOG. Logstash will receive these messages, parse them, and store them in an Elasticsearch index. Please see teh following link for offical lsetup instructions for running Logstash in a docker container:
-
-[https://www.elastic.co/guide/en/logstash/current/docker.html](https://www.elastic.co/guide/en/logstash/current/docker.html)
-
-Here is an example command used for testing to create a Docker container using the Logstash image we downloaded:
-
-`docker run --name ecs-logstash -p 514:5000/tcp -p 514:5000/udp  -v /home/admin/logstash/logstash-conf:/usr/share/logstash/config -v /home/admin/logstash/logstash-plugins:/usr/share/logstash/plugins -d docker.elastic.co/logstash/logstash:6.3.0 -f /usr/share/logstash/config/logstash.conf`
-
-What we've done here is use the Docker run command to create a container with a name of "ecs-logstash". We are again using the -v parameter to map host file locations to container file locations for both configurations and plugins.
-
-The container will map it's internal ports of 5000 to be accessible on the host machine at port location of 514 for both TCP and UDP protocols. This is needed so that our Logstash syslog listener can be contacted outside the container. This is done using the -p parameter. We are also using the -d parameter to launch the container as a daemon so it runs in the background and we are going to use our logstash image that we just downloaded as the basis for the container.
-
-We have also added a new parameter to this run command: The -f parameter forces Logstash to use our custom configuration file logstash.conf that is stored on the host in the provided directory. This configuration file is shown in Appendix C.
-
-Note: Pay close attention to your Logstash configuration files and settings.   We used the -v mapping option for the flexibility but ended up storing all the configuration files in there as follows:
-
-`jvm.options`
-`log4j2.properties`
-`logstash.conf`
-`logstash.yml`
-`pipelines.yml`
-`startup.options`
-
-### Configure Logstash to Process ECS Data Access Logs
-Logstash configuration needs careful attention.  The following `logstash.conf` file was used for testing to process ECS Data Access log entries being pushed by an ECS 3.2.x system:
-
-[https://github.com/OohDark30/ecs-pulse/blob/master/logstash/logstash.conf](https://github.com/OohDark30/ecs-pulse/blob/master/logstash/logstash.conf)
