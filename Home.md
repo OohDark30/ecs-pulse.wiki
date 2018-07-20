@@ -90,6 +90,8 @@ Easy to install and run GUI interface for InfluxDB.
 ### Create an InfluxDB Database To Store ECS Monitoring Data
 `curl -i -XPOST http://localhost:8086/query --data-urlencode "q=CREATE DATABASE ecsdatacollection"`
 
+> Note: The default configuration looks for this database but you can alter that and go with a different database
+
 ## Create a Grafana Container
 Please see the following link for official setup instructions for running Grafana as a docker container:
 
@@ -109,4 +111,26 @@ Open a browser and enter the following address:
 Credentials: `admin/admin`
 
 You should see the main page for Grafana
+
+# ecs-pulse Setup and Configuration
+Now that you have your InfluxDB and Grafana servers up and running lets install and configure ecs-pulse.  
+
+Pre-requisites
+1. Python 2.7.x
+1. Python modules:
+- requests
+- influxdb
+- logging
+1. InfluxDB Server
+1. Grafana Server
+1. InfluxDB Database Created
+
+## Steps
+1. Ensure Python and required modules are installed via pip
+1. Clone this project to the machine that it will run on.  For testing same machine as the running Docker containers for InfluxDB and Grafana
+1. Enter the Configuration directory and edit the following file to configure the settings for the tool such as the ECS and InfluxDB connection information:
+
+`ecs_pulse_config.json`
+
+
 
