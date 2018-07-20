@@ -132,5 +132,8 @@ Pre-requisites
 
 `ecs_pulse_config.json`
 
+See the following for configuration details: 
 
+[https://github.com/OohDark30/ecs-pulse/blob/master/configuration/README.md](https://github.com/OohDark30/ecs-pulse/blob/master/configuration/README.md)
 
+1. Run the ecs-pulse.py Python script and check the log file created.
