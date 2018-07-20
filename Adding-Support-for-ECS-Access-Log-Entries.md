@@ -9,7 +9,10 @@ This section describes how to use Logstash and ElasticSearch to receive and proc
 
 ## Assumptions
 1. We'll use the same VM that InfluxDB and Grafana is running on for demonstration purposes
+1. We are using the following versions of Logstash and ElasticSearch for the setup:
 
+* Logstash - 6.3
+* Elasticsearch - 6.3
 
 ## Setup Docker Containers
 Log into your Docker account and grab the latest Docker Images For the Elasticsearch and Logstash.
