@@ -7,7 +7,7 @@ ecs-pulse is not intended to be a complete solution but is intended to get users
 
 ***
 # Introduction
-ECS-PULSE is a project to help user's of DELL EMC's Elastic Cloud Storage (ECS) product get started with monitoring of the platform using common open source tools such as InfluxDB and Grafana using data that is available in the ECS product. 
+ecs-pulse is a project to help user's of DELL EMC's Elastic Cloud Storage (ECS) product get started with monitoring of the platform using common open source tools such as InfluxDB and Grafana using data that is available in the ECS product. 
 
 This wiki will provide project users with an example of what could be created and is intended to not only get users started with monitoring the platform but also as a learning tool for the ECS Management API.  
 
