@@ -133,6 +133,12 @@ Pre-requisites
 1. Create an InfluxDB based datasource in Grafana named "ecsapidata32"
 1. Import the following Grafana dashboards from the Grafana directory of the project:
 
+https://github.com/OohDark30/ecs-pulse/blob/master/grafana/ECS%203.2%20Cluster%20Capacity-1532048456847.json
+https://github.com/OohDark30/ecs-pulse/blob/master/grafana/ECS%203.2%20Garbage%20Collection-1532048445597.json
+https://github.com/OohDark30/ecs-pulse/blob/master/grafana/ECS%203.2%20Geo-Replication-1532048430809.json
+https://github.com/OohDark30/ecs-pulse/blob/master/grafana/ECS%203.2%20Health%20Monitoring-1532048477043.json
+
+### Configuration Details
 See the following for configuration details: 
 
 [https://github.com/OohDark30/ecs-pulse/blob/master/configuration/README.md](https://github.com/OohDark30/ecs-pulse/blob/master/configuration/README.md)
