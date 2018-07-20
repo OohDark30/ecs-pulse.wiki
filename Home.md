@@ -128,9 +128,7 @@ Pre-requisites
 ## Steps
 1. Ensure Python and required modules are installed via pip
 1. Clone this project to the machine that it will run on.  For testing same machine as the running Docker containers for InfluxDB and Grafana
-1. Enter the Configuration directory and edit the following file to configure the settings for the tool such as the ECS and InfluxDB connection information:
-
-`ecs_pulse_config.json`
+1. Enter the Configuration directory and edit the following file to configure the settings for the tool such as the ECS and InfluxDB connection information: `ecs_pulse_config.json`
 
 See the following for configuration details: 
 
