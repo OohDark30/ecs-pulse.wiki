@@ -90,7 +90,7 @@ Easy to install and run GUI interface for InfluxDB.
 ### Create an InfluxDB Database To Store ECS Monitoring Data
 `curl -i -XPOST http://localhost:8086/query --data-urlencode "q=CREATE DATABASE ecsdatacollection"`
 
-> Note: The default configuration looks for this database but you can alter that configuration and go with a different database.  ALSO: The tool will check for the configured database upon startup and if it does NOT exist it will create it in case you forget.
+> _**Note: The default configuration looks for this database but you can alter that configuration and go with a different database.  ALSO: The tool will check for the configured database upon startup and if it does NOT exist it will create it in case you forget.**_
 
 ## Create a Grafana Container
 Please see the following link for official setup instructions for running Grafana as a docker container:
