@@ -64,7 +64,7 @@ These commands will result in 2 images being stored locally on our CentOS VM. Yo
 `docker images`
 
 ## Create and prepare an InfluxDB Container
-Please see the following link for official setup instructions for running Elasticsearch as a docker container:
+Please see the following link for official setup instructions for running InfluxDB as a docker container:
 
 [https://docs.docker.com/samples/library/influxdb/ ](https://docs.docker.com/samples/library/influxdb/ )
 
