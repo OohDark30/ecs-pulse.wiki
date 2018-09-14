@@ -74,6 +74,8 @@ This will result in a running accessible container running the InflxuDB time ser
 
 What we've done here is use the Docker run command to create a container with a name of "ecs-influx". The container will map it's internal port of 8086 to be accessible on the host machine at the same port location of 8086. This is done using the -p parameter. We are using the -d parameter to launch the container as a daemon so it runs in the background. We are also using the -v parameter to map directory locations on the host VM to container locations for the database and configuration files.  Finally, we are going to use our influxdb image that we just downloaded as the basis for the container.
 
+Note: This command assumes that you have your `influxdb.conf` created and staged in directory `/home/admin/influxdb/config` BEFORE you run the command.  See Influx documentation for details.  
+
 ### Validate InfluxDB is up running
 There is a few ways to validate InfluxDB.  You can use the built in API to show a list of databases as follows:
 
