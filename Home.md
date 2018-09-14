@@ -70,7 +70,7 @@ Please see the following link for official setup instructions for running Influx
 
 This will result in a running accessible container running the InflxuDB time series database. InfluxDB will be the repository for ECS Monitoring Data.  Here is the command used for testing:
 
-docker run --name ecs-influx -p 8086:8086 -v /home/admin/influxdb/config/influxdb.conf:/etc/influxdb/influxdb.conf:ro -v /home/admin/influxdb/data:/var/lib/influxdb -d influxdb -config /etc/influxdb/influxdb.conf
+`docker run --name ecs-influx -p 8086:8086 -v /home/admin/influxdb/config/influxdb.conf:/etc/influxdb/influxdb.conf:ro -v /home/admin/influxdb/data:/var/lib/influxdb -d influxdb -config /etc/influxdb/influxdb.conf`
 
 What we've done here is use the Docker run command to create a container with a name of "ecs-influx". The container will map it's internal port of 8086 to be accessible on the host machine at the same port location of 8086. This is done using the -p parameter. We are using the -d parameter to launch the container as a daemon so it runs in the background. We are also using the -v parameter to map directory locations on the host VM to container locations for the database and configuration files.  Finally, we are going to use our influxdb image that we just downloaded as the basis for the container.
 
