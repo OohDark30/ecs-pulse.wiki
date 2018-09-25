@@ -139,11 +139,9 @@ Pre-requisites
 - logstash
 
 1. Enter the "configuration" directory and edit the following file to configure the settings for the tool such as the ECS and InfluxDB connection information: `ecs_pulse_config.json`
-1. Run the ecs-pulse.py Python script and check the log file created.
-1. Create an InfluxDB based datasource in Grafana named "ecsapidata32"
-1. Import the following Grafana dashboards from the Grafana directory of the project here:
-
-https://github.com/OohDark30/ecs-pulse/tree/master/grafana
+1. Run the ecs-pulse.py Python script in the root directory and check the log file created.
+1. Create an InfluxDB based datasource in the Grafana application named "ecsapidata32"
+1. Import the following Grafana dashboards into the Grafana application from the "grafana" directory of the project
 
 ### Configuration Details
 See the following for configuration details: 
