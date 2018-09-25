@@ -129,7 +129,7 @@ Pre-requisites
 
 ## Steps
 1. Ensure Python and required modules are installed via pip
-1. Clone this project to the machine that it will run on.  For testing same machine as the running Docker containers for InfluxDB and Grafana.  When the project is cloned the root directories will contain the following directories:
+1. Clone this project to the machine that it will run on.  For testing use the same machine as the running Docker containers for InfluxDB and Grafana.  When the project is cloned the root directory will contain the following sub-directories:
 
 - configuration
 - ecs
@@ -139,7 +139,7 @@ Pre-requisites
 - logstash
 
 1. Enter the "configuration" directory and edit the following file to configure the settings for the tool such as the ECS and InfluxDB connection information: `ecs_pulse_config.json`
-1. Run the ecs-pulse.py Python script in the root directory and check the log file created.
+1. Run the ecs-pulse.py Python script in the root directory and check the log file created.  For example, `python ecs-pulse.py`
 1. Create an InfluxDB based datasource in the Grafana application named "ecsapidata32"
 1. Import the following Grafana dashboards into the Grafana application from the "grafana" directory of the project
 
