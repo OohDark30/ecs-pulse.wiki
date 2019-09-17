@@ -118,7 +118,7 @@ You should see the main page for Grafana
 Now that you have your InfluxDB and Grafana servers up and running lets install and configure ecs-pulse.  
 
 Pre-requisites
-1. Python 2.7.x
+1. Python 3.7.x
 1. Python modules:
 - requests
 - influxdb
@@ -129,6 +129,7 @@ Pre-requisites
 
 ## Steps
 1. Ensure Python and required modules are installed via pip
+Note: CentOS 7 uses Python 2.7.x as a default but this script requires 3.7.x so you'll need to update CentOS 7 to use 3.7 or go with another distribution
 1. Clone this project to the machine that it will run on.  For testing use the same machine as the running Docker containers for InfluxDB and Grafana.  When the project is cloned the root directory will contain the following sub-directories:
 
 - configuration
